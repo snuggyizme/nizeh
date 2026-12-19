@@ -1,7 +1,7 @@
 shader_type spatial;
 
 uniform int count;
-uniform sampler2D[32] noise;
+uniform sampler2D[32] noise : filter_nearest_mipmap;
 uniform sampler2D grad;
 uniform vec2[32] speed;
 uniform vec2[32] stretch;

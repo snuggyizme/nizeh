@@ -3,37 +3,50 @@
 [ext_resource type="Script" uid="uid://cdwc1hyyg0bq4" path="res://scripts/player.gd" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://cjtjd1dhrqall" path="res://scripts/camera.gd" id="2_g2els"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_3vyb7"]
-size = Vector3(1, 4.1452637, 1)
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_g2els"]
+radius = 0.849
+height = 4.747
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_g2els"]
-size = Vector3(1, 4.1452637, 1)
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4wyf3"]
+radius = 0.4
+height = 4.7487793
 
 [node name="PlayerCharacter" type="CharacterBody3D" unique_id=674093347]
+floor_stop_on_slope = false
+floor_snap_length = 1.0
 script = ExtResource("1_3vyb7")
-accel = 50.0
+accel = 60.0
 topSpeed = 50.0
 jump = 50.0
 gravity = 9.0
 drag = 140.0
 airDrag = 40.0
-slideThreshold = 2.0
-maxSlideCooldown = 0.4
-slideImpulse = 50.0
+maxSlideCooldown = 1.0
+slideImpulse = 45.0
+slideDuration = 0.9
+slideDrag = 64.39
+standHeight = 4.749
+slideHeight = 1.7
+slideHead = 1.0
+standHead = 2.943
+topSlopeSpeed = 100.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1010957760]
-transform = Transform3D(1.8, 0, 0, 0, 1, 0, 0, 0, 1.8, 0, 1.5726318, 0)
-mesh = SubResource("BoxMesh_3vyb7")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3705523, 0)
+mesh = SubResource("CapsuleMesh_g2els")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=749492806]
-transform = Transform3D(1.8, 0, 0, 0, 1, 0, 0, 0, 1.8, 0, 1.5726318, 0)
-shape = SubResource("BoxShape3D_g2els")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3743896, 0)
+shape = SubResource("CapsuleShape3D_4wyf3")
 
 [node name="Head" type="Node3D" parent="." unique_id=1507729610]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.942759, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=1733570353 node_paths=PackedStringArray("targetRotateH", "targetRotateV")]
-fov = 94.4
+doppler_tracking = 2
+fov = 115.4
 script = ExtResource("2_g2els")
 targetRotateH = NodePath("../..")
 targetRotateV = NodePath("..")
+zoomFOV = 5.0
+zoomSensFract = 0.227

@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://b377jdd1bmo60"]
+
+[ext_resource type="PackedScene" uid="uid://dn130hd4getoq" path="res://scenes/clouds.tscn" id="1_lm7cg"]
+[ext_resource type="PackedScene" uid="uid://31wpjj4vskc7" path="res://assets/blender/maptest.glb" id="2_m81wg"]
+[ext_resource type="Shader" uid="uid://b8b83mb1r8ne0" path="res://shaders/simpleFadeA.gdshader" id="3_hbviq"]
+
+[sub_resource type="Gradient" id="Gradient_mfnap"]
+colors = PackedColorArray(0.1, 0.1, 0.1, 1, 0.1606, 0.18535, 0.22, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_674pk"]
+frequency = 0.0324
+domain_warp_enabled = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_jyhfs"]
+width = 2048
+height = 2048
+noise = SubResource("FastNoiseLite_674pk")
+color_ramp = SubResource("Gradient_mfnap")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oay57"]
+render_priority = 0
+shader = ExtResource("3_hbviq")
+shader_parameter/tex = SubResource("NoiseTexture2D_jyhfs")
+
+[sub_resource type="Gradient" id="Gradient_tefeu"]
+colors = PackedColorArray(0.1, 0.1, 0.1, 1, 0.1606, 0.18535, 0.22, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_sugp2"]
+frequency = 0.0324
+domain_warp_enabled = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_utxxc"]
+width = 2048
+height = 2048
+noise = SubResource("FastNoiseLite_sugp2")
+color_ramp = SubResource("Gradient_tefeu")
+
+[node name="MapTest" type="Node3D" unique_id=1816866003]
+
+[node name="Clouds" parent="." unique_id=780330611 instance=ExtResource("1_lm7cg")]
+transform = Transform3D(20006.2, 0, 0, 0, -0.00087449874, -20006.2, 0, 20006.2, -0.00087449874, 0, 860.1039, 0)
+
+[node name="Clouds2" parent="." unique_id=1998888181 instance=ExtResource("1_lm7cg")]
+transform = Transform3D(20006.2, 0, 0, 0, 0.00023857153, 20006.2, 0, -20006.2, 0.00023857153, 0, -431.56744, 0)
+
+[node name="maptest" parent="." unique_id=1733326740 instance=ExtResource("2_m81wg")]
+
+[node name="Grass" type="Sprite3D" parent="." unique_id=1752844751]
+transform = Transform3D(250, 0, 0, 0, -1.0927847e-05, 250, 0, -250, -1.0927847e-05, 0, -410.65756, 0)
+material_override = SubResource("ShaderMaterial_oay57")
+texture = SubResource("NoiseTexture2D_utxxc")

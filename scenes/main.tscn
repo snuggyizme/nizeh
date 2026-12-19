@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://ijjk67s6khqa"]
+
+[ext_resource type="PackedScene" uid="uid://bx5xa7yyqydqx" path="res://scenes/player.tscn" id="1_nnsk1"]
+[ext_resource type="PackedScene" uid="uid://b377jdd1bmo60" path="res://maps/_mapTest.tscn" id="2_0wfyh"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_irfbj"]
+sky_top_color = Color(0.46383268, 0.82065135, 0.9982688, 1)
+sky_horizon_color = Color(0.8542277, 0.9030595, 0.9742457, 1)
+sky_curve = 0.27037507
+sky_energy_multiplier = 1.05
+ground_bottom_color = Color(0.21, 0.21, 0.21, 1)
+ground_horizon_color = Color(0.12, 0.12, 0.12, 1)
+ground_curve = 0.05856338
+
+[sub_resource type="Sky" id="Sky_rbqu3"]
+sky_material = SubResource("ProceduralSkyMaterial_irfbj")
+
+[sub_resource type="Environment" id="Environment_4wyf3"]
+background_mode = 2
+sky = SubResource("Sky_rbqu3")
+ssao_enabled = true
+ssao_radius = 3.56
+ssao_power = 3.215326
+ssil_enabled = true
+ssil_radius = 6.44
+sdfgi_enabled = true
+sdfgi_use_occlusion = true
+sdfgi_cascades = 6
+sdfgi_min_cell_size = 0.28999025
+glow_enabled = true
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.4335, 0.46282497, 0.51, 1)
+fog_sun_scatter = 0.15
+fog_density = 0.005
+
+[node name="Main" type="Node3D" unique_id=1538100544]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=975492007]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=536633843]
+environment = SubResource("Environment_4wyf3")
+
+[node name="PlayerCharacter" parent="." unique_id=674093347 instance=ExtResource("1_nnsk1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.580364, 4.311343, -5.807379)
+
+[node name="MapTest" parent="." unique_id=1816866003 instance=ExtResource("2_0wfyh")]
