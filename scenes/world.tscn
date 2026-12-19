@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://ijjk67s6khqa"]
+
+[ext_resource type="PackedScene" uid="uid://bx5xa7yyqydqx" path="res://scenes/player.tscn" id="1_nnsk1"]
+[ext_resource type="PackedScene" uid="uid://31wpjj4vskc7" path="res://assets/blender/maptest.glb" id="2_rwgxs"]
+[ext_resource type="Shader" uid="uid://boh3i2wq4o51p" path="res://shaders/clouds.gdshader" id="3_4wyf3"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_irfbj"]
+sky_top_color = Color(0.46383268, 0.82065135, 0.9982688, 1)
+sky_horizon_color = Color(0.8542277, 0.9030595, 0.9742457, 1)
+sky_curve = 0.27037507
+sky_energy_multiplier = 1.05
+ground_bottom_color = Color(0.21, 0.21, 0.21, 1)
+ground_horizon_color = Color(0.12, 0.12, 0.12, 1)
+ground_curve = 0.05856338
+
+[sub_resource type="Sky" id="Sky_rbqu3"]
+sky_material = SubResource("ProceduralSkyMaterial_irfbj")
+
+[sub_resource type="Environment" id="Environment_4wyf3"]
+background_mode = 2
+sky = SubResource("Sky_rbqu3")
+glow_enabled = true
+
+[sub_resource type="Gradient" id="Gradient_4wyf3"]
+offsets = PackedFloat32Array(0.17857143, 0.8357143)
+colors = PackedColorArray(0, 0, 0, 0, 0.8357143, 0.8357143, 0.8357143, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_k0juu"]
+gradient = SubResource("Gradient_4wyf3")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_4wyf3"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_4wyf3"]
+noise = SubResource("FastNoiseLite_4wyf3")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_k0juu"]
+seed = 54
+frequency = 0.0344
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_k0juu"]
+width = 400
+noise = SubResource("FastNoiseLite_k0juu")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_71j4m"]
+noise_type = 3
+seed = 30
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_71j4m"]
+noise = SubResource("FastNoiseLite_71j4m")
+seamless = true
+
+[sub_resource type="Gradient" id="Gradient_k0juu"]
+offsets = PackedFloat32Array(0.7, 0.9785714)
+colors = PackedColorArray(0, 0, 0, 1, 0.49, 0.49, 0.49, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_k0juu"]
+gradient = SubResource("Gradient_k0juu")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rwgxs"]
+render_priority = 0
+shader = ExtResource("3_4wyf3")
+shader_parameter/count = 3
+shader_parameter/noise = Array[Texture2D]([SubResource("NoiseTexture2D_4wyf3"), SubResource("NoiseTexture2D_k0juu"), SubResource("NoiseTexture2D_71j4m")])
+shader_parameter/grad = SubResource("GradientTexture1D_k0juu")
+shader_parameter/speed = PackedVector2Array(-0.01, 0, 0, 0, 0, 0)
+shader_parameter/stretch = PackedVector2Array(1, 0.15, 0.565, 1, 1, 4.01)
+shader_parameter/usePeter = true
+shader_parameter/peterAlpha = SubResource("GradientTexture2D_k0juu")
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_rwgxs"]
+size = Vector2(30, 30)
+
+[node name="World" type="Node3D" unique_id=1538100544]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=975492007]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=536633843]
+environment = SubResource("Environment_4wyf3")
+
+[node name="PlayerCharacter" parent="." unique_id=674093347 instance=ExtResource("1_nnsk1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.608824, 68.64865, 0)
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=406829298]
+transform = Transform3D(20006.2, 0, 0, 0, -0.00087449874, -20006.2, 0, 20006.2, -0.00087449874, 0, 860.1039, 0)
+material_override = SubResource("ShaderMaterial_rwgxs")
+texture = SubResource("PlaceholderTexture2D_rwgxs")
+
+[node name="maptest" parent="." unique_id=1353398503 instance=ExtResource("2_rwgxs")]

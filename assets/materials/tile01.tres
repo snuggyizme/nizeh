@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://baockajfa881h"]
+
+[ext_resource type="Texture2D" uid="uid://rmgx8xf7i7o1" path="res://assets/textures/tile01.png" id="1_b13wd"]
+
+[resource]
+albedo_texture = ExtResource("1_b13wd")
+roughness = 0.95
+texture_filter = 2

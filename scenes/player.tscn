@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bx5xa7yyqydqx"]
+
+[ext_resource type="Script" uid="uid://cdwc1hyyg0bq4" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://cjtjd1dhrqall" path="res://scripts/camera.gd" id="2_g2els"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_3vyb7"]
+size = Vector3(1, 4.1452637, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g2els"]
+size = Vector3(1, 4.1452637, 1)
+
+[node name="PlayerCharacter" type="CharacterBody3D" unique_id=674093347]
+script = ExtResource("1_3vyb7")
+accel = 100.0
+topSpeed = 100.0
+jump = 50.0
+gravity = 9.0
+drag = 90.0
+airDrag = 10.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1010957760]
+transform = Transform3D(1.8, 0, 0, 0, 1, 0, 0, 0, 1.8, 0, 1.5726318, 0)
+mesh = SubResource("BoxMesh_3vyb7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=749492806]
+transform = Transform3D(1.8, 0, 0, 0, 1, 0, 0, 0, 1.8, 0, 1.5726318, 0)
+shape = SubResource("BoxShape3D_g2els")
+
+[node name="Head" type="Node3D" parent="." unique_id=1507729610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.942759, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=1733570353 node_paths=PackedStringArray("targetRotateH", "targetRotateV")]
+fov = 94.4
+script = ExtResource("2_g2els")
+targetRotateH = NodePath("../..")
+targetRotateV = NodePath("..")

@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://ds45u8josy7sp"]
+
+[ext_resource type="Shader" uid="uid://b2sm833sv30hr" path="res://shaders/magic.gdshader" id="1_hw86r"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_hw86r")
+shader_parameter/freq = 0.56
+shader_parameter/bloom = 2.635
