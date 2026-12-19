@@ -7,6 +7,7 @@ class_name PlayerCharacter extends CharacterBody3D
 @export var drag: float
 @export var airDrag: float
 @export var wjSpeed: Vector2
+@export var wjUppies: float
 @export_group("Sliding")
 @export var slideThreshold: float
 @export var maxSlideCooldown: float
@@ -104,7 +105,8 @@ func _physics_process(Δ: float) -> void:
 		if is_on_wall():
 			if Input.is_action_just_pressed("jump"):
 				var normal: Vector3 = get_wall_normal()
-				velocity += Vector3(wjSpeed.x, wjSpeed.y, wjSpeed.x) * normal
+				velocity += Vector3(wjSpeed.x, wjSpeed.y, wjSpeed.x) * normal + Vector3.UP * wjUppies
+				velocity.y = abs(velocity.y)
 	
 	move_and_slide()
 

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ijjk67s6khqa"]
 
 [ext_resource type="PackedScene" uid="uid://bx5xa7yyqydqx" path="res://scenes/player.tscn" id="1_nnsk1"]
+[ext_resource type="Texture2D" uid="uid://c81e2lq50psb1" path="res://assets/sprites/lensDirt.png" id="1_sugp2"]
 [ext_resource type="PackedScene" uid="uid://b377jdd1bmo60" path="res://maps/_mapTest.tscn" id="2_0wfyh"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_irfbj"]
@@ -28,6 +29,8 @@ sdfgi_use_occlusion = true
 sdfgi_cascades = 6
 sdfgi_min_cell_size = 0.28999025
 glow_enabled = true
+glow_map_strength = 1.0
+glow_map = ExtResource("1_sugp2")
 fog_enabled = true
 fog_mode = 1
 fog_light_color = Color(0.4335, 0.46282497, 0.51, 1)
