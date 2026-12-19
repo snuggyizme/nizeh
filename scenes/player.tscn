@@ -21,6 +21,7 @@ jump = 50.0
 gravity = 9.0
 drag = 140.0
 airDrag = 40.0
+wjSpeed = Vector2(40, 100)
 maxSlideCooldown = 1.0
 slideImpulse = 45.0
 slideDuration = 0.9
