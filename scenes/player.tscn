@@ -11,12 +11,15 @@ size = Vector3(1, 4.1452637, 1)
 
 [node name="PlayerCharacter" type="CharacterBody3D" unique_id=674093347]
 script = ExtResource("1_3vyb7")
-accel = 100.0
-topSpeed = 100.0
+accel = 50.0
+topSpeed = 50.0
 jump = 50.0
 gravity = 9.0
-drag = 90.0
-airDrag = 10.0
+drag = 140.0
+airDrag = 40.0
+slideThreshold = 2.0
+maxSlideCooldown = 0.4
+slideImpulse = 50.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1010957760]
 transform = Transform3D(1.8, 0, 0, 0, 1, 0, 0, 0, 1.8, 0, 1.5726318, 0)
